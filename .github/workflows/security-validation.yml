@@ -22,7 +22,7 @@ jobs:
           cp package.json /tmp/builder/
           cd /tmp/builder
           npm pkg delete dependencies.mongodb
-          npm pkg set devDependencies.vite=8.4.2 devDependencies.vitest=4.1.11 devDependencies.@vitest/coverage-v8=4.1.11
+          npm pkg set resolutions.css-what=8.1.0 devDependencies.vite=8.4.2 devDependencies.vitest=^4.1.12 devDependencies.@vitest/coverage-v8=^4.1.12
           yarn install --ignore-scripts --registry https://registry.npmjs.org --non-interactive
           node <<'NODE'
           const s=require('fs').readFileSync('yarn.lock','utf8')
@@ -32,6 +32,7 @@ jobs:
           cp package.json yarn.lock "$GITHUB_WORKSPACE/"
       - run: yarn install --frozen-lockfile --ignore-scripts
       - run: yarn tsc --noEmit
+      - run: npx --yes @biomejs/biome@2.3.8 lint --only=correctness/noUnreachable --only=correctness/noUndeclaredVariables src
       - run: yarn test run --environment jsdom
         if: always()
       - run: yarn build
